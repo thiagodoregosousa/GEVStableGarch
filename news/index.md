@@ -2,6 +2,8 @@
 
 ## GEVStableGarch 2.0.0
 
+CRAN release: 2026-11-03
+
 Complete rewrite. The version 1.1 interface (`gsFit`, `gsSpec`, `gsSim`,
 `gsSelect`, S4 classes) is replaced; the package was archived on CRAN in
 2020, so no compatibility layer is provided.

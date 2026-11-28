@@ -57,20 +57,20 @@ fit <- gs_fit(x, spec)
 fit
 #> ARMA(1,0)-APARCH(1,1) with gev innovations
 #>          Estimate Std. Error t value  Pr(>|t|)    
-#> mu     -0.0012890  0.0011505 -1.1203   0.26257    
-#> ar1     0.0488366  0.0093522  5.2219 1.771e-07 ***
-#> omega   0.0232768  0.0100046  2.3266   0.01999 *  
-#> alpha1  0.1240942  0.0181085  6.8528 7.242e-12 ***
-#> gamma1  0.5150681  0.0658449  7.8224 5.181e-15 ***
-#> beta1   0.6106628  0.0505859 12.0718 < 2.2e-16 ***
-#> delta   0.9264252  0.1643601  5.6366 1.735e-08 ***
-#> xi      0.2698621  0.0133310 20.2432 < 2.2e-16 ***
+#> mu     -0.0012890  0.0011506 -1.1203   0.26259    
+#> ar1     0.0488377  0.0093526  5.2218 1.772e-07 ***
+#> omega   0.0232708  0.0100007  2.3269   0.01997 *  
+#> alpha1  0.1240962  0.0181088  6.8528 7.240e-12 ***
+#> gamma1  0.5150828  0.0658362  7.8237 5.129e-15 ***
+#> beta1   0.6106599  0.0505930 12.0701 < 2.2e-16 ***
+#> delta   0.9265201  0.1643640  5.6370 1.730e-08 ***
+#> xi      0.2698627  0.0133310 20.2432 < 2.2e-16 ***
 #> ---
 #> Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 #> 
 #> Log likelihood: 3937.9401   AIC: -7859.8802   BIC: -7809.5278   n = 4000
 #> Persistence: 0.7137
-#> Convergence: scaled gradient 1.0e-04, Hessian rcond 9.3e-05
+#> Convergence: scaled gradient 5.0e-05, Hessian rcond 9.3e-05
 ```
 
 The estimates recover the true values — note the fit starts from
@@ -96,10 +96,10 @@ pseudo observations that copula models take as input.
 
 z <- residuals(fit, type = "standardized")
 Box.test(abs(z), lag = 20, type = "Ljung-Box")$p.value
-#> [1] 0.190353
+#> [1] 0.1903606
 u <- residuals(fit, type = "pit")
 ks.test(u, "punif")$p.value
-#> [1] 0.9696844
+#> [1] 0.9696879
 ```
 
 ## Forecasting and value at risk
@@ -111,10 +111,10 @@ the $`p`$ quantile.
 ``` r
 
 predict(fit, n_ahead = 1, level = c(0.01, 0.05))
-#>   horizon      location       mean mean_method      sigma      q_0.01
-#> 1       1 -0.0001446314 0.05702881       exact 0.06103953 -0.07654194
+#>   horizon      location       mean mean_method      sigma     q_0.01
+#> 1       1 -0.0001446338 0.05702872       exact 0.06103936 -0.0765417
 #>        q_0.05
-#> 1 -0.05811188
+#> 1 -0.05811171
 ```
 
 Beyond one step the scale follows the APARCH recursion and the quantiles
@@ -124,11 +124,11 @@ come from simulated paths.
 
 predict(fit, n_ahead = 5, level = 0.01, n_sim = 5000, seed = 2)
 #>   horizon      location       mean mean_method      sigma      q_0.01
-#> 1       1 -0.0001446314 0.05702881       exact 0.06103953 -0.07654194
-#> 2       2            NA 0.06164169   simulated 0.06263350 -0.07906787
-#> 3       3            NA 0.06349711   simulated 0.06377301 -0.08195583
-#> 4       4            NA 0.06331053   simulated 0.06458724 -0.08083717
-#> 5       5            NA 0.06382599   simulated 0.06516885 -0.08273912
+#> 1       1 -0.0001446338 0.05702872       exact 0.06103936 -0.07654170
+#> 2       2            NA 0.06164161   simulated 0.06263333 -0.07906762
+#> 3       3            NA 0.06349698   simulated 0.06377284 -0.08195623
+#> 4       4            NA 0.06331041   simulated 0.06458706 -0.08083687
+#> 5       5            NA 0.06382589   simulated 0.06516867 -0.08273797
 ```
 
 A rolling window backtest evaluates one step forecasts out of sample.
@@ -216,7 +216,7 @@ coef(fit_n)
 #> -0.03224600  0.09284506  0.13943092  0.77158255
 predict(fit_n, n_ahead = 3, n_sim = 2000, seed = 4)
 #>   horizon  location      mean mean_method    sigma    q_0.01    q_0.05
-#> 1       1 -0.032246 -0.032246       exact 1.172140 -2.759051 -1.960245
+#> 1       1 -0.032246 -0.032246       exact 1.172140 -2.759051 -1.960244
 #> 2       2        NA -0.032246       exact 1.159525 -2.697111 -1.968024
 #> 3       3        NA -0.032246       exact 1.147911 -2.716736 -1.857086
 ```

@@ -109,7 +109,7 @@ conditional mean uses the declared `mean`:
 
 predict(fit, n_ahead = 5, level = c(0.01, 0.05), n_sim = 5000, seed = 1)
 #>   horizon     location      mean mean_method     sigma     q_0.01     q_0.05
-#> 1       1 -0.002512544 0.1785613       exact 0.5685197 -0.6061889 -0.5722561
+#> 1       1 -0.002512543 0.1785613       exact 0.5685197 -0.6061889 -0.5722561
 #> 2       2           NA 0.1786121   simulated 0.5696493 -0.6062665 -0.5739388
 #> 3       3           NA 0.1782490   simulated 0.5704186 -0.6119872 -0.5738215
 #> 4       4           NA 0.1700287   simulated 0.5709428 -0.6111660 -0.5780694

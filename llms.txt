@@ -1,5 +1,8 @@
 # GEVStableGarch
 
+[![CRAN
+status](https://www.r-pkg.org/badges/version/GEVStableGarch)](https://CRAN.R-project.org/package=GEVStableGarch)
+
 An R package for ARMA-GARCH and ARMA-APARCH models with **stable**,
 **GEV** (Generalized Extreme Value) and **GAt** (Generalized Asymmetric
 t, Paolella 1997) innovations: estimation, simulation, stationarity
